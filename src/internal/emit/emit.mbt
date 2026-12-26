@@ -127,7 +127,7 @@ fn build_workbook(wb : @model.Workbook) -> Bytes raise {
 fn deflate_archive(archive : @zip.Archive) -> Bytes raise {
   let compressed = @zip.Archive::Archive()
   for entry in archive.entries() {
-    compressed.add(entry.name(), entry.data(), compression=Deflate)
+    compressed.insert(entry.name(), entry.data(), compression=Deflate)
   }
   @zip.write(compressed)
 }

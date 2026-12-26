@@ -3,7 +3,7 @@
 /// process exit code live only here (ADR-003); the compile pipeline behind
 /// `@cli` is I/O-free.
 fn main {
-  @sys.exit(run())
+  @env.exit(run())
 }
 
 ///|

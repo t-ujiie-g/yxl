@@ -1827,7 +1827,8 @@ conditional format's style, where nothing is inherited either, `null` is
 accepted and means what leaving the key out means.
 
 ### ADR-021 — The backend is `moonbitlang/mbtexcel`, and the ZIP comes from `moonbit-community/flate`
-**Status:** Accepted. Supersedes ADR-001's *coordinates* only; the decision to
+**Status:** Accepted; the ZIP's source superseded by ADR-034. Supersedes
+ADR-001's *coordinates* only; the decision to
 build on this backend (ADR-001) and to keep it behind a seam (ADR-002) stand.
 The version numbers below are the pin as it stood when this was written —
 `moon.mod` is the pin of record, and §11 records each bump.
@@ -2245,6 +2246,20 @@ counterexample; the three single-token mutations tried (`- 9` → `- 8`,
 experimental: if its syntax moves, the contracts move with it, and removing
 them costs nothing at run time.
 
+### ADR-034 — The ZIP comes from `moonbitlang/core/archive/zip`
+**Status:** Accepted. Supersedes ADR-021's choice of ZIP library only; the
+backend's coordinates stand.
+**Context:** `moonbit-community/flate` is deprecated in favour of the
+compression packages in `moonbitlang/core`. `mbtexcel` made that move, and
+`set_zip_writer` hands `emit` an archive of the core type, so staying on
+`flate` does not compile against `mbtexcel@0.4.1`.
+**Decision:** `emit` deflates through `moonbitlang/core/archive/zip`, and
+`flate` leaves `moon.mod`.
+**Trade-offs:** one direct dependency fewer. Core marks the package
+experimental, which `emit/moon.pkg` acknowledges by name; it is versioned by
+the toolchain rather than by `moon.mod`, so an API change arrives with a `moon`
+upgrade. Its use is one function in `emit` and the tests that open the package.
+
 ## 8. Open questions
 
 - **Q1 — YAML parser.** ✅ **Decided (ADR-009), refined (ADR-010):** depend on
@@ -2388,12 +2403,20 @@ them costs nothing at run time.
 
 ## 9. Risks
 
+- **`office.mbt#N` links no longer open.** Upstream moved to
+  [MoonHub](https://moonhub-dev.mooncakes.io/moonbitlang/office.mbt) and
+  disabled its GitHub issues in December 2026. The numbers in this file and in
+  the source are kept as the names of the reports. Whether the issues moved
+  too is unchecked: MoonHub's need an account. Of ours, two are unfixed in
+  `mbtexcel@0.4.1`: #649 (a form control's VML style) and #653 (the next
+  entry).
 - **A styled blank is not blank.** `mbtexcel` stores a style-only cell as an
   empty shared string, so `ISBLANK` is false and `COUNTA` counts it
   (`docs/spec.md` §3). `body_style` (ADR-030) writes one per blank body cell,
   so a footer's `{ total: count }` over such a column counts them too. The fix
   is upstream, a cell the writer emits with no value (moonbitlang/office.mbt
-  #653); until then the spec says so where it matters.
+  #653, still so in `mbtexcel@0.4.1`); until then the spec says so where it
+  matters.
 - ~~**Windows cannot build, and it is not our code.**~~ **Closed 2026-09-09**:
   `mbtexcel@0.1.10` restructured the function, the Windows runner built, tested
   and compiled every example on the first try, and the leg now **blocks** in
@@ -2797,6 +2820,15 @@ them costs nothing at run time.
 ## 11. Living changelog
 
 Reverse-chronological. One entry per user-visible or structural change.
+
+- **2026-12-26** — **Toolchain catch-up: `mbtexcel@0.4.1`, and `flate` is
+  gone.** The backend moves from `0.3.2`; its `xlsx` changes are a migration to
+  MoonBit 1.0 and to core's compression and async packages, with no fix a spec
+  can see. `emit` follows it from the deprecated `moonbit-community/flate` to
+  `moonbitlang/core/archive/zip` (ADR-034), `moonbitlang/x` moves to `0.5.10`,
+  and the CLI exits through `@env.exit` now that `@sys.exit` is deprecated.
+  Every example compiles to the same package parts as before. Upstream's
+  GitHub issues are gone; §9 says what that leaves open.
 
 - **2026-11-26** — **MoonBit 1.0 RC: the toolchain catch-up, and the first
   proofs.** The 1.0 release candidate turned three things in `main` red, and
