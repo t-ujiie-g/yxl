@@ -79,7 +79,7 @@ test "every part of the package is deflated" {
     sheet.set(@units.CellRef(col=1, row~), Text("a repetitive value"))
   }
   let bytes = @emit.to_bytes(wb)
-  let archive = @zip.read(bytes)
+  let archive = @zip.read_all(bytes)
   assert_true(archive.entries().length() > 0)
   for entry in archive.entries() {
     assert_true(entry.compression() is Deflate)

@@ -26,7 +26,7 @@ fn reopen(wb : @model.Workbook) -> @xlsx.Workbook raise {
 /// One part of the compiled package, as text — for claims about the file that
 /// the reader's normalization would hide.
 fn part(wb : @model.Workbook, name : String) -> String raise {
-  let archive = @zip.read(@emit.to_bytes(wb))
+  let archive = @zip.read_all(@emit.to_bytes(wb))
   guard archive.get(name) is Some(bytes) else {
     fail("the package has no \{name}")
   }

@@ -7,7 +7,6 @@ import {
   "t-ujiie-g/yxl/internal/diag",
   "moonbitlang/core/env",
   "moonbitlang/x/fs",
-  "moonbitlang/x/sys",
 }
 
 pkgtype(kind: "executable")
