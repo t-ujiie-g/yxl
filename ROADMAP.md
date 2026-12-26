@@ -2821,6 +2821,13 @@ upgrade. Its use is one function in `emit` and the tests that open the package.
 
 Reverse-chronological. One entry per user-visible or structural change.
 
+- **2026-12-26** — **0.7.3.** A patch release carrying the two toolchain
+  catch-ups below: 0.7.2's source no longer compiles under MoonBit 1.0, and
+  this one does. The backend is `mbtexcel@0.4.1`. A spec builds the same
+  workbook as in 0.7.2. The version moves to `0.7.3` in `moon.mod` and in
+  `yxl version`, and the READMEs' `moonx …@<version>` lines follow, ready for
+  the `v0.7.3` tag and its mooncakes publish (ADR-027).
+
 - **2026-12-26** — **Toolchain catch-up: `mbtexcel@0.4.1`, and `flate` is
   gone.** The backend moves from `0.3.2`; its `xlsx` changes are a migration to
   MoonBit 1.0 and to core's compression and async packages, with no fix a spec
